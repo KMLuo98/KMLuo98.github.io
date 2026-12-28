@@ -24,32 +24,45 @@ const skills = {
     id: 'paper-writing-skill', file: 'PaperWritingSkill.zip',
     en: {
       name: 'PaperWritingSkill',
-      intro: 'Start with a set of figures, a derivation, or an existing draft. This skill helps you decide which physics result should lead the paper and how to make the evidence for it clear to readers.',
-      features: 'From results to a manuscript',
+      intro: 'Write and revise physics manuscripts in the style of the American Physical Society (APS). The skill supports both Regular Articles and Letters. Its writing exercises draw primarily on papers from Physical Review E (PRE) and Physical Review Letters (PRL).',
+      features: 'How the skill works with your results',
       sections: [
-        ['Choose the central question', 'Compare the results with the closest published explanation. Identify what remains unresolved, which observation settles it, and where the explanation breaks down. The outline distinguishes results you already have from tests you still need.'],
-        ['Plan a Letter or Regular Article', 'For Physical Review Letters, build a compact argument around the decisive comparison. For Physical Review E or Physical Review Research, develop the model, analysis, and evidence in greater depth and close with a separate conclusion.'],
-        ['Connect claims to figures', 'Give each figure a question to answer. If two physical states could produce the same plot, identify a second observable or comparison that distinguishes them. Keep the evidence a reader needs to judge the main claim in the paper.'],
-        ['Write the physics', 'Define symbols in reading order, make the assumptions behind each equation explicit, and explain what changes across regimes. Check the abstract against the findings, including limiting cases and results that qualify the conclusion.'],
-        ['Prepare the LaTeX files', 'Choose a manuscript template, replace the illustrative equations and references, and decide which derivations belong in an appendix or supplement. With a working TeX installation, check the compiled figures, captions, and cross-references at reading size.']
+        ['Find the central question', 'Start with your figures, derivations, simulation results, or a draft. The skill identifies what you varied, what you measured, and which comparison supports each finding. It separates analytical results from numerical observations and flags explanations that still need a test.'],
+        ['Plan a Regular Article', 'Consider two networks that reach the same steady state at different rates. A Regular Article outline could define the relaxation time, derive a prediction in a solvable limit, test it in both networks, and examine where it fails as the coupling changes. The discussion explains the limits of the model, and a separate conclusion answers the opening question.'],
+        ['Plan a Letter', 'With the same results, a Letter could open with the two relaxation curves. What sets the difference in rates? The outline keeps the key derivation and the comparison that distinguishes competing explanations, then closes with a single paragraph on the physical implication and its limits.'],
+        ['Draft the title, abstract, and introduction', 'The skill links the title to the main finding and checks that the abstract states what changed, under which conditions, and why it matters. For the introduction, it connects each relevant paper to a specific result, identifies the question left open, and leads into your first calculation or observation.'],
+        ['Explain equations and approximations', 'For each central equation, the draft defines the symbols, states the assumptions, and explains what the relation predicts. If a derivation uses two approximations, the skill can plan separate comparisons to locate the step at which the prediction starts to drift.'],
+        ['Design figures and captions', 'A figure plan specifies the observable, axes, units, fixed parameters, panel order, and the comparison each panel should make visible. For the network example, it can pair time traces on a shared scale with a plot of relaxation rate versus coupling and identify the range where theory and simulation agree.'],
+        ['Revise the scientific English', 'Ask for a section rewrite or a focused edit. The skill checks whether verbs such as “predict” and “recover” match the evidence. For example, if a rate was fitted to the very curve being discussed, it describes the fit and identifies the independent comparison needed to test a prediction.'],
+        ['Decide what belongs in the main text', 'The skill keeps assumptions and comparisons that change the conclusion alongside the result. It can move a lengthy intermediate calculation to an appendix, outline a reproducibility check for supplemental material, or explain why the main text is sufficient.'],
+        ['Prepare a LaTeX draft', 'Start from your existing project or the included REVTeX templates. The skill can organize BibTeX entries, check citations and equation references, and inspect the compiled PDF for misplaced figures, unreadable labels, and broken cross-references when a TeX environment is available.']
       ],
-      contents: 'The ZIP contains seven writing guides, separate LaTeX templates for Letters and Regular Articles, a sample BibTeX file, and the Codex skill configuration.',
-      example: 'Use $paper-writing-skill to outline a PRL from my figures and notes. Explain which comparison best supports the main result, give each figure a role, and flag any missing evidence. Stop at the outline.',
+      contents: 'The ZIP includes seven writing guides, separate LaTeX templates for Regular Articles and Letters, a sample BibTeX file, and the Codex skill configuration.',
+      start: 'Open a new Codex session in your project. Try either of these requests with your own files.',
+      usage: 'Installation and example requests',
+      example: 'Use $paper-writing-skill to outline an APS-style Regular Article from my derivation and simulation data. For each section, list the question, the relevant equation or figure, and the result that leads to the next section. Flag missing tests separately.',
+      secondExample: 'Use $paper-writing-skill to recast my draft as an APS-style Letter. Propose a title and abstract, explain which comparison should open the paper, and identify the derivations that can move to an appendix. Preserve the conditions under which the result holds.',
       note: 'The separate prl-figure-style skill mentioned in the guides is not bundled. Check the target journal’s current submission requirements before submitting.'
     },
     zh: {
       name: 'PaperWritingSkill',
-      intro: '手里已经有了推导、数值结果和几张图，论文该从哪里写起？这套写作工具从结果出发，帮你找出最值得回答的物理问题，梳理证据，再按目标期刊的体例组织全文。',
-      features: '从研究结果到论文初稿',
+      intro: '面向美国物理学会（APS）风格的物理论文写作与修改，支持常规论文（Regular Article）和快报（Letter）两种体例。写作训练主要以《物理评论 E》（PRE）和《物理评论快报》（PRL）的论文为范例。',
+      features: '如何把研究结果写成论文',
       sections: [
-        ['提炼物理问题', '先对照已有研究，找出哪些现象尚未得到解释，再从现有结果中挑出能回答问题的关键对照。与预期不符的结果也纳入分析，并在提纲里区分已有证据和仍需补做的检验。'],
-        ['按稿型组织全文', '撰写《物理评论快报》（PRL）时，围绕最有说服力的一组对照展开，合并讨论与结论。撰写《物理评论 E》（PRE）或《物理评论研究》（PRR）的常规论文时，充分交代模型、推导与验证，单列结论。'],
-        ['设计图表与对照', '逐图说明读者能从中得出什么判断。如果不同的物理状态会产生相似的曲线，就进一步考虑用哪个观测量或哪组对照加以区分。支撑核心结论的证据保留在正文中。'],
-        ['打磨英文表述', '按阅读顺序定义符号，说明公式成立的条件，区分不同参数区间内的物理行为。回看摘要时，逐项核对主要发现、限制条件和会改变结论的反例。'],
-        ['整理 LaTeX 稿件', '根据稿型选用模板，替换示例公式和文献，判断哪些推导适合放进附录或补充材料。若本地具备 TeX 编译环境，还可按实际阅读尺寸检查图表、题注和交叉引用。']
+        ['从结果中提炼物理问题', '可以从几张图、一段推导、一组模拟数据或已有初稿开始。逐项梳理改变了哪个参数、观测了什么量、哪组对照支撑了结论，再区分哪些结果已有解析证明、哪些来自数值观测、哪些机制还需要验证。'],
+        ['常规论文（Regular Article）', '假设两个网络最终到达相同的稳态，弛豫速率却不同。常规论文可以先定义弛豫时间，在可解极限下推导理论预期，再用两个网络的数值结果检验，并考察耦合强度改变时理论从何处开始失效。讨论部分解释模型的适用范围，结论单独成节，回答开篇的问题。'],
+        ['快报（Letter）', '同一组结果写成快报，可以直接从两条弛豫曲线切入。既然终态相同，是什么决定了弛豫快慢？围绕这个问题，保留关键推导和能区分不同解释的那组对照，最后用一段话交代这一发现的物理意义和成立条件。'],
+        ['组织标题、摘要与引言', '根据核心发现拟定标题，逐项检查摘要有没有交代“什么发生了变化、在什么条件下变化、这一变化意味着什么”。引言则把相关文献与具体进展对应起来，从已有解释尚未解决的问题，自然过渡到本文的第一项计算或观测。'],
+        ['讲清公式与近似', '在关键公式前交代物理假设，按出现顺序定义符号，随后解释公式给出了什么可检验的预言。如果推导中连续用了两步近似，还可以分别设计对照，判断偏差究竟从哪一步开始出现。'],
+        ['逐图设计对照与图注', '为每幅图列出观测量、坐标轴、单位、固定参数、分图顺序，以及读者应当从中看出的差异。以弛豫问题为例，先用统一的时间尺度展示两条曲线，再画出弛豫速率随耦合强度的变化，对照理论与模拟，标明两者吻合的区间。'],
+        ['修改英文科学表述', '可以重写整节，也可以只改一句话。例如，若弛豫速率是从同一条曲线拟合出来的，就应准确描述拟合结果。若要使用“预测”一词，工具会指出还需要哪组独立数据来检验。'],
+        ['取舍正文、附录与补充材料', '把会改变结论的假设和关键对照留在正文。对于较长的中间推导和复现所需的数值检验，分别说明哪些适合写进附录、哪些适合放进补充材料，以及何时正文已经足够完整。'],
+        ['整理 LaTeX 稿件', '可以沿用已有工程，也可以从随包提供的 REVTeX 模板起稿。整理 BibTeX 条目，核对引文、公式编号和交叉引用。若具备 TeX 编译环境，还可检查 PDF 中图表的位置、标注的可读性及引用是否正确。']
       ],
-      contents: '压缩包内含 7 份写作指南、短文和常规论文两套 LaTeX 模板、BibTeX 示例文件及 Codex 技能配置。',
-      example: '请用 $paper-writing-skill 根据现有图表和笔记拟一份 PRL 提纲。说明哪组对照最能支撑核心结论、每张图分别说明什么，并列出还缺哪些证据。先只给提纲。',
+      contents: '压缩包内含 7 份写作指南、常规论文与快报两套 LaTeX 模板、BibTeX 示例文件及 Codex 技能配置。',
+      start: '在论文项目中新建 Codex 会话，按所需稿型选择下面的示例。',
+      example: '请用 $paper-writing-skill 根据现有推导和模拟数据，拟一份 APS 风格的常规论文（Regular Article）提纲。逐节列出要回答的问题、对应的公式或图表，以及引出下一节的结果。尚需补做的检验请单独列出。',
+      secondExample: '请用 $paper-writing-skill 把现有初稿改写成 APS 风格的快报（Letter）。先拟标题和摘要，说明用哪组对照开篇最有说服力，列出可以移到附录的推导，并保留结论成立的条件。',
       note: '指南中提到的 prl-figure-style 是独立的绘图技能，本压缩包不含该技能。投稿前请另行核对目标期刊的最新要求。'
     }
   },
@@ -118,7 +131,9 @@ function render(lang) {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.title = content.name + ' | Kaiming Luo';
   document.querySelectorAll('[data-text]').forEach(node => {
-    node.textContent = content[node.dataset.text];
+    const value = content[node.dataset.text];
+    node.hidden = !value;
+    node.textContent = value || '';
   });
   byId('features').replaceChildren(...content.sections.map(([heading, text]) => {
     const row = document.createElement('section');
