@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills | Kaiming Luo</title>
+  <link rel="stylesheet" href="./styles.css?v=20261202-publications">
+  <link rel="stylesheet" href="./application.css?v=20261118">
+  <link rel="stylesheet" href="./skill.css?v=1">
+  <script src="./skill.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner application-header">
+      <a href="./index.html#skills" data-text="back">← All skills</a>
+      <label class="application-language">
+        <span class="sr-only" data-text="language">Language</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN">中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="page application-page" hidden>
+    <header class="application-hero skill-hero">
+      <div>
+        <p class="eyebrow" data-text="category"></p>
+        <h1 data-text="name"></h1>
+        <p id="app-intro" data-text="intro"></p>
+      </div>
+      <form id="download" autocomplete="off">
+        <label for="code" data-text="label">Access code</label>
+        <input type="password" id="code" inputmode="numeric" autocomplete="off" required aria-describedby="state">
+        <button class="button" type="submit" data-text="download">Download ZIP</button>
+        <small id="state" role="status" aria-live="polite"></small>
+      </form>
+    </header>
+    <section class="app-section">
+      <h2 data-text="features"></h2>
+      <div class="application-features" id="features"></div>
+    </section>
+    <section class="app-section">
+      <h2 data-text="usage"></h2>
+      <p data-text="contents"></p>
+      <p><span data-text="unzip"></span> <code id="path"></code></p>
+      <p data-text="start"></p>
+      <blockquote data-text="example"></blockquote>
+      <p class="muted" data-text="note"></p>
+    </section>
+    <footer class="application-footer">
+      <a href="./index.html#skills" data-text="back"></a>
+      <a id="other"></a>
+    </footer>
+  </main>
+  <noscript><p class="page">Enable JavaScript to read the guide and download the ZIP. 请启用 JavaScript 查看详情并下载。</p></noscript>
+</body>
+</html>
