@@ -21,10 +21,22 @@ const labels = {
 
 const skills = {
   writing: {
-    id: 'paper-writing-skill', file: 'PaperWritingSkill.zip',
+    id: 'paper-writing-skill',
+    releases: [
+      { version: 'v2.0', asset: 'paper-writing-skill-v2.0', file: 'PaperWritingSkill-v2.0.zip' },
+      { version: 'v1.0', asset: 'paper-writing-skill', file: 'PaperWritingSkill-v1.0.zip' }
+    ],
     en: {
       name: 'PaperWritingSkill',
       intro: 'Write and revise physics manuscripts in the style of the American Physical Society (APS). The skill supports both Regular Articles and Letters. Its writing exercises draw primarily on papers from Physical Review E (PRE) and Physical Review Letters (PRL).',
+      version: 'Download version', current: 'Current', previous: 'Previous release',
+      updatesTitle: 'What’s new in v2.0',
+      changes: [
+        ['Study comparable papers before outlining', 'When searches are allowed, the skill looks for papers that address a similar physical question in the target format. It examines their arguments, figures, and captions, then records the DOI and the sections or figures that informed each writing decision.'],
+        ['Rebuild the figure sequence from the data', 'For a full draft, the skill starts with the observations and asks which comparison could distinguish competing explanations. It can combine or split existing plots and, when permitted, use the original data for a new calculation. It keeps new results separate from earlier observations.'],
+        ['Sharpen the abstract and introduction', 'The abstract keeps a number when its value is central to the discovery. The introduction explains what earlier work leaves unresolved. A Regular Article typically develops the contribution in two linked paragraphs, while a Letter makes the same turn in a compact passage.'],
+        ['Explain the physics between equations', 'Both REVTeX templates now guide authors to give a coupled system one shared number. Between independently numbered equations, the text explains what follows from the first relation and why the next one is needed.']
+      ],
       features: 'How the skill works with your results',
       sections: [
         ['Find the central question', 'Start with your figures, derivations, simulation results, or a draft. The skill identifies what you varied, what you measured, and which comparison supports each finding. It separates analytical results from numerical observations and flags explanations that still need a test.'],
@@ -47,6 +59,14 @@ const skills = {
     zh: {
       name: 'PaperWritingSkill',
       intro: '面向美国物理学会（APS）风格的物理论文写作与修改，支持常规论文（Regular Article）和快报（Letter）两种体例。写作训练主要以《物理评论 E》（PRE）和《物理评论快报》（PRL）的论文为范例。',
+      version: '下载版本', current: '当前版本', previous: '历史版本',
+      updatesTitle: 'v2.0 新增与改进',
+      changes: [
+        ['动笔前研读同类论文', '在允许检索时，优先选取目标期刊中研究相近物理问题、稿型相同的论文。对照正文、图表和图注，分析作者如何提出问题、安排关键对照，并在独立笔记中记录 DOI、相关章节和图号，说明哪些写作决策可供借鉴。'],
+        ['从原始数据重新设计图表', '撰写全文时，先判断哪组对照能区分不同的物理解释，再决定已有图表该保留、合并、拆分还是重画。例如，两组数据的稳态相同，可以回到原始时间序列比较弛豫速率。若任务允许，还可补做计算，单独标明新结果。'],
+        ['让摘要和引言突出发现', '摘要只保留本身就体现核心发现的数值。引言交代已有理论在哪些条件下仍无法解释或预测现象。常规论文通常用两段衔接研究贡献，先讲方法与发现，再讲机制或验证。快报则用一段紧凑的文字回应开篇问题。'],
+        ['在公式之间补足物理推理', '两套 REVTeX 模板同步更新。需要联立阅读的方程组共用一个编号。对于各自独立编号的公式，先解释上一式揭示了什么，再说明为什么需要下一式，简短的辅助定义则放在行文中。']
+      ],
       features: '如何把研究结果写成论文',
       sections: [
         ['从结果中提炼物理问题', '可以从几张图、一段推导、一组模拟数据或已有初稿开始。逐项梳理改变了哪个参数、观测了什么量、哪组对照支撑了结论，再区分哪些结果已有解析证明、哪些来自数值观测、哪些机制还需要验证。'],
@@ -113,6 +133,8 @@ const other = selected === 'writing' ? 'audit' : 'writing';
 const byId = id => document.getElementById(id);
 const form = byId('download');
 const code = byId('code');
+const release = byId('release');
+const releases = skill.releases || [{ asset: skill.id, file: skill.file }];
 const button = form.querySelector('button');
 const language = byId('language');
 let state = 'ready';
@@ -122,7 +144,20 @@ function showState(next) {
   byId('state').textContent = labels[language.value][state];
   byId('state').classList.toggle('error', ['invalid', 'failed', 'unavailable'].includes(state));
   code.setAttribute('aria-invalid', String(state === 'invalid'));
-  button.disabled = state === 'loading';
+  button.disabled = release.disabled = state === 'loading';
+}
+
+function renderSections(container, entries) {
+  container.replaceChildren(...entries.map(([heading, text]) => {
+    const row = document.createElement('section');
+    if (container.id === 'features') row.className = 'app-feature';
+    const title = document.createElement('h3');
+    title.textContent = heading;
+    const body = document.createElement('p');
+    body.textContent = text;
+    row.append(title, body);
+    return row;
+  }));
 }
 
 function render(lang) {
@@ -135,16 +170,18 @@ function render(lang) {
     node.hidden = !value;
     node.textContent = value || '';
   });
-  byId('features').replaceChildren(...content.sections.map(([heading, text]) => {
-    const row = document.createElement('section');
-    row.className = 'app-feature';
-    const title = document.createElement('h3');
-    title.textContent = heading;
-    const body = document.createElement('p');
-    body.textContent = text;
-    row.append(title, body);
-    return row;
-  }));
+  if (skill.releases) {
+    const chosen = release.value || releases[0].version;
+    release.replaceChildren(...releases.map(({ version }, index) => {
+      const label = index === 0 ? content.current : content.previous;
+      return new Option(version + ' · ' + label, version);
+    }));
+    release.value = chosen;
+    release.hidden = false;
+    byId('updates').hidden = false;
+    renderSections(byId('changes'), content.changes);
+  }
+  renderSections(byId('features'), content.sections);
   byId('path').textContent = '~/.codex/skills/' + skill.id + '/SKILL.md';
   byId('other').href = './skill.html?skill=' + other;
   byId('other').textContent = skills[other][lang].name + ' →';
@@ -165,7 +202,7 @@ language.addEventListener('change', () => {
 });
 
 // The only hosted payload is salt (16 bytes), IV (12 bytes), then ciphertext with GCM tag.
-async function unlock(input, data) {
+async function unlock(input, data, asset) {
   const encoder = new TextEncoder();
   const material = await crypto.subtle.importKey('raw', encoder.encode(input), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
@@ -173,11 +210,12 @@ async function unlock(input, data) {
     material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
   );
   return crypto.subtle.decrypt(
-    { name: 'AES-GCM', iv: data.slice(16, 28), additionalData: encoder.encode(skill.id) },
+    { name: 'AES-GCM', iv: data.slice(16, 28), additionalData: encoder.encode(asset) },
     key, data.slice(28)
   );
 }
 
+release.addEventListener('change', () => showState('ready'));
 code.addEventListener('input', () => { if (state !== 'loading') showState('ready'); });
 window.addEventListener('pagehide', () => { form.reset(); showState('ready'); });
 form.addEventListener('submit', async event => {
@@ -187,14 +225,15 @@ form.addEventListener('submit', async event => {
   const input = code.value.trim();
   code.value = '';
   if (!input) return showState('invalid');
+  const pkg = releases[release.selectedIndex] || releases[0];
   showState('loading');
   try {
-    const response = await fetch('./assets/skills/' + skill.id + '.bin');
+    const response = await fetch('./assets/skills/' + pkg.asset + '.bin');
     if (!response.ok) throw new Error('Package unavailable');
-    const zip = await unlock(input, await response.arrayBuffer());
+    const zip = await unlock(input, await response.arrayBuffer(), pkg.asset);
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
-    link.download = skill.file;
+    link.download = pkg.file;
     document.body.append(link);
     link.click();
     link.remove();

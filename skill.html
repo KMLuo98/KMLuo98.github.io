@@ -6,8 +6,8 @@
   <title>Skills | Kaiming Luo</title>
   <link rel="stylesheet" href="./styles.css?v=20261202-publications">
   <link rel="stylesheet" href="./application.css?v=20261118">
-  <link rel="stylesheet" href="./skill.css?v=1">
-  <script src="./skill.js?v=aps-2" defer></script>
+  <link rel="stylesheet" href="./skill.css?v=writing-2.0">
+  <script src="./skill.js?v=writing-2.0" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,12 +30,18 @@
         <p id="app-intro" data-text="intro"></p>
       </div>
       <form id="download" autocomplete="off">
+        <label for="release" data-text="version" hidden></label>
+        <select id="release" hidden></select>
         <label for="code" data-text="label">Access code</label>
         <input type="password" id="code" inputmode="numeric" autocomplete="off" required aria-describedby="state">
         <button class="button" type="submit" data-text="download">Download ZIP</button>
         <small id="state" role="status" aria-live="polite"></small>
       </form>
     </header>
+    <section class="app-section" id="updates" aria-labelledby="updates-title" hidden>
+      <h2 id="updates-title" data-text="updatesTitle"></h2>
+      <div id="changes"></div>
+    </section>
     <section class="app-section">
       <h2 data-text="features"></h2>
       <div class="application-features" id="features"></div>
